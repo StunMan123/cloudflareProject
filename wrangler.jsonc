@@ -2,6 +2,8 @@
  * For more details on how to configure Wrangler, refer to:
  * https://developers.cloudflare.com/workers/wrangler/configuration/
  */
+
+ 
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "secure-worker",
@@ -12,6 +14,18 @@
 	},
 	"compatibility_flags": [
 		"nodejs_compat"
+	],
+	"routes": [
+		{
+			"pattern": "tunnel.chiasensor.org/secure*",
+			"zone_name": "chiasensor.org"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "FLAGS_BUCKET",
+			"bucket_name": "country-flags"
+		}
 	]
 	/**
 	 * Smart Placement
